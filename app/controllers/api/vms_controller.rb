@@ -238,6 +238,8 @@ module Api
       lines = (data&.dig("lines") || 200).to_i.clamp(1, 2000)
       api_action(type, id) do |klass|
         vm = resource_search(id, type, klass)
+        raise BadRequestError, vm.unsupported_reason(:logs) unless vm.supports?(:logs)
+
         log_text = vm.fetch_live_logs(lines)
         action_result(
           true,
@@ -251,7 +253,7 @@ module Api
           }
         )
       end
-    rescue StandardError => err
+    rescue => err
       action_result(false, err.message)
     end
   end

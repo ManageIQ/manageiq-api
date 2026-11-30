@@ -2,6 +2,8 @@ module Api
   module Subcollections
     module Logs
       def logs_query_resource(object)
+        raise BadRequestError, object.unsupported_reason(:logs) unless object.supports?(:logs)
+
         lines = (params[:lines] || 200).to_i.clamp(1, 2000)
         log_text = object.fetch_live_logs(lines)
         [
