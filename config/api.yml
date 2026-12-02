@@ -4666,12 +4666,6 @@
         :identifier: rbac_user_tags_edit
       - :name: unassign
         :identifier: rbac_user_tags_edit
-  :logs:
-    :description: VM Live Logs
-    :identifier: vm_fetch_logs
-    :options:
-    - :subcollection
-    :verbs: *g
   :vms:
     :description: Virtual Machines
     :identifier: vm
@@ -4681,7 +4675,6 @@
     :verbs: *gpd
     :klass: Vm
     :subcollections:
-    - :logs
     - :cdroms
     - :disks
     - :tags

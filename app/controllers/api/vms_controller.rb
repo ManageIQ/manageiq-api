@@ -233,28 +233,9 @@ module Api
     end
 
     def fetch_logs_resource(type, id, data = nil)
-      raise BadRequestError, "Must specify an id for fetching logs from a #{type}" unless id
-
-      lines = (data&.dig("lines") || 200).to_i.clamp(1, 2000)
-      api_action(type, id) do |klass|
-        vm = resource_search(id, type, klass)
-        raise BadRequestError, vm.unsupported_reason(:logs) unless vm.supports?(:logs)
-
-        log_text = vm.fetch_live_logs(lines)
-        action_result(
-          true,
-          "Fetched live logs for #{vm.name}",
-          :result => {
-            :vm_id   => vm.id,
-            :vm_name => vm.name,
-            :vmid    => vm.ems_ref.to_s.split("/").last,
-            :lines   => lines,
-            :logs    => log_text
-          }
-        )
+      api_resource(type, id, "Fetching logs for", :supports => :fetch_logs) do |vm|
+        {:task_id => vm.fetch_logs_queue(User.current_user.userid, data || {})}
       end
-    rescue => err
-      action_result(false, err.message)
     end
   end
 end
