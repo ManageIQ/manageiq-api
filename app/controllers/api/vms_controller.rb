@@ -16,6 +16,7 @@ module Api
     include Subcollections::Snapshots
     include Subcollections::Software
     include Subcollections::Tags
+    include Subcollections::Logs
 
     def start_resource(type, id = nil, _data = nil)
       enqueue_ems_action(type, id, "Starting", :method_name => "start", :supports => true)
@@ -229,6 +230,12 @@ module Api
       end
     rescue => err
       action_result(false, err.to_s)
+    end
+
+    def fetch_logs_resource(type, id, data = nil)
+      api_resource(type, id, "Fetching logs for", :supports => :fetch_logs) do |vm|
+        {:task_id => vm.fetch_logs_queue(User.current_user.userid, data || {})}
+      end
     end
   end
 end
