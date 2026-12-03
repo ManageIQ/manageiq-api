@@ -18,6 +18,7 @@ module Api
       @encrypted_attributes_whitelist ||= Set.new(%w[
         auth_token
         verify_ssl
+        openssl_verify_mode
       ])
     end
 
