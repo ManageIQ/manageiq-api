@@ -404,6 +404,21 @@ describe "Rest API Collections" do
       test_collection_query(:guest_devices, api_guest_devices_url, GuestDevice)
     end
 
+    it 'query HPC Jobs' do
+      FactoryBot.create(:hpc_job)
+      test_collection_query(:hpc_jobs, api_hpc_jobs_url, HpcJob)
+    end
+
+    it 'query HPC Nodes' do
+      FactoryBot.create(:hpc_node)
+      test_collection_query(:hpc_nodes, api_hpc_nodes_url, HpcNode)
+    end
+
+    it 'query HPC Queues' do
+      FactoryBot.create(:hpc_queue)
+      test_collection_query(:hpc_queues, api_hpc_queues_url, HpcQueue)
+    end
+
     it 'query ContainerTemplates' do
       FactoryBot.create(:container_template)
       test_collection_query(:container_templates, api_container_templates_url, ContainerTemplate)
@@ -759,6 +774,21 @@ describe "Rest API Collections" do
     it 'bulk query GuestDevices' do
       FactoryBot.create(:guest_device)
       test_collection_bulk_query(:guest_devices, api_guest_devices_url, GuestDevice)
+    end
+
+    it 'bulk query HPC Jobs' do
+      FactoryBot.create(:hpc_job)
+      test_collection_bulk_query(:hpc_jobs, api_hpc_jobs_url, HpcJob)
+    end
+
+    it 'bulk query HPC Nodes' do
+      FactoryBot.create(:hpc_node)
+      test_collection_bulk_query(:hpc_nodes, api_hpc_nodes_url, HpcNode)
+    end
+
+    it 'bulk query HPC Queues' do
+      FactoryBot.create(:hpc_queue)
+      test_collection_bulk_query(:hpc_queues, api_hpc_queues_url, HpcQueue)
     end
 
     it 'bulk query container nodes' do

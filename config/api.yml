@@ -1831,6 +1831,60 @@
       :get:
       - :name: read
         :identifier: guest_device_show
+  :hpc_jobs:
+    :description: HPC Jobs
+    :identifier: hpc_job
+    :options:
+    - :collection
+    :verbs: *gp
+    :klass: HpcJob
+    :collection_actions:
+      :get:
+      - :name: read
+        :identifier: hpc_job_show_list
+      :post:
+      - :name: query
+        :identifier: hpc_job_show_list
+    :resource_actions:
+      :get:
+      - :name: read
+        :identifier: hpc_job_show
+  :hpc_nodes:
+    :description: HPC Nodes
+    :identifier: hpc_node
+    :options:
+    - :collection
+    :verbs: *gp
+    :klass: HpcNode
+    :collection_actions:
+      :get:
+      - :name: read
+        :identifier: hpc_node_show_list
+      :post:
+      - :name: query
+        :identifier: hpc_node_show_list
+    :resource_actions:
+      :get:
+      - :name: read
+        :identifier: hpc_node_show
+  :hpc_queues:
+    :description: HPC Queues
+    :identifier: hpc_queue
+    :options:
+    - :collection
+    :verbs: *gp
+    :klass: HpcQueue
+    :collection_actions:
+      :get:
+      - :name: read
+        :identifier: hpc_queue_show_list
+      :post:
+      - :name: query
+        :identifier: hpc_queue_show_list
+    :resource_actions:
+      :get:
+      - :name: read
+        :identifier: hpc_queue_show
   :host_aggregates:
     :description: Host Aggregates
     :identifier: host_aggregate
