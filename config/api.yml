@@ -399,6 +399,35 @@
         :identifier: availability_zone_tag
       - :name: unassign
         :identifier: availability_zone_tag
+  :employees:
+    :description: Employees
+    :identifier: employees
+    :options:
+    - :collection
+    :verbs: *gpppd
+    :klass: Employee
+    :collection_actions:
+      :get:
+      - :name: read
+        :identifier: employee_show_list
+      :post:
+      - :name: query
+        :identifier: employee_show_list
+      - :name: create
+        :identifier: employee_new
+      - :name: edit
+        :identifier: employee_edit
+      - :name: delete
+        :identifier: employee_delete
+    :resource_actions:
+      :get:
+      - :name: read
+        :identifier: employee_show
+      :post:
+      - :name: edit
+        :identifier: employee_edit
+      - :name: delete
+        :identifier: employee_delete
   :categories:
     :description: Categories
     :identifier: ops_settings
